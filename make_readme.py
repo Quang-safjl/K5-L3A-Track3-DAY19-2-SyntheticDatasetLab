@@ -77,6 +77,10 @@ Những lỗi thật nhóm tìm ra và đã vá:
 
 {examples_md.strip()}
 
+## Công cụ AI
+
+Phần 1 (environment, verifier, red team, dò độ khó) được viết cùng Claude (AI coding assistant). Mọi con số được kiểm bằng cách chạy lại script. Phần 2: xem [TEAM.md](TEAM.md).
+
 ## 6. Còn thiếu gì
 
 - **Lỗi tạo ra có thể trùng từ có thật** (`Chiết`, `triều`, `nghiêng`, `xông`, `bang`), làm câu có nhiều cách hiểu. Chưa lọc bằng từ điển hay bằng người đọc. Đây cũng là nguyên nhân chính của các task luôn FAIL.
