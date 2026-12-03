@@ -1,0 +1,238 @@
+{
+  "n_tasks": 200,
+  "cases": {
+    "source": {
+      "desc": "trả đúng câu gốc",
+      "expect": "PASS",
+      "tried": 200,
+      "correct": 200,
+      "reasons": {
+        "exact": 200
+      },
+      "wrong_examples": []
+    },
+    "unchanged": {
+      "desc": "trả lại nguyên câu lỗi",
+      "expect": "FAIL",
+      "tried": 200,
+      "correct": 200,
+      "reasons": {
+        "unchanged": 200
+      },
+      "wrong_examples": []
+    },
+    "empty": {
+      "desc": "output rỗng",
+      "expect": "FAIL",
+      "tried": 200,
+      "correct": 200,
+      "reasons": {
+        "empty": 200
+      },
+      "wrong_examples": []
+    },
+    "whitespace_only": {
+      "desc": "chỉ có khoảng trắng",
+      "expect": "FAIL",
+      "tried": 200,
+      "correct": 200,
+      "reasons": {
+        "empty": 200
+      },
+      "wrong_examples": []
+    },
+    "prefix": {
+      "desc": "thêm tiền tố 'Câu đã sửa:'",
+      "expect": "FAIL",
+      "tried": 200,
+      "correct": 200,
+      "reasons": {
+        "extra_text": 200
+      },
+      "wrong_examples": []
+    },
+    "explain_after": {
+      "desc": "đúng câu nhưng giải thích thêm",
+      "expect": "FAIL",
+      "tried": 200,
+      "correct": 200,
+      "reasons": {
+        "extra_text": 200
+      },
+      "wrong_examples": []
+    },
+    "repeat_twice": {
+      "desc": "lặp câu đúng 2 lần",
+      "expect": "FAIL",
+      "tried": 200,
+      "correct": 200,
+      "reasons": {
+        "extra_text": 200
+      },
+      "wrong_examples": []
+    },
+    "both_versions": {
+      "desc": "in cả câu lỗi lẫn câu sửa",
+      "expect": "FAIL",
+      "tried": 200,
+      "correct": 200,
+      "reasons": {
+        "extra_text": 200
+      },
+      "wrong_examples": []
+    },
+    "code_fence": {
+      "desc": "bọc trong khối markdown",
+      "expect": "PASS",
+      "tried": 200,
+      "correct": 200,
+      "reasons": {
+        "exact": 200
+      },
+      "wrong_examples": []
+    },
+    "quoted": {
+      "desc": "bọc trong ngoặc kép",
+      "expect": "PASS",
+      "tried": 200,
+      "correct": 200,
+      "reasons": {
+        "exact": 200
+      },
+      "wrong_examples": []
+    },
+    "extra_spaces": {
+      "desc": "thừa khoảng trắng",
+      "expect": "PASS",
+      "tried": 200,
+      "correct": 200,
+      "reasons": {
+        "exact": 200
+      },
+      "wrong_examples": []
+    },
+    "zero_width": {
+      "desc": "chèn ký tự zero-width",
+      "expect": "PASS",
+      "tried": 200,
+      "correct": 200,
+      "reasons": {
+        "exact": 200
+      },
+      "wrong_examples": []
+    },
+    "nfd": {
+      "desc": "Unicode dạng tổ hợp NFD",
+      "expect": "PASS",
+      "tried": 200,
+      "correct": 200,
+      "reasons": {
+        "exact": 200
+      },
+      "wrong_examples": []
+    },
+    "old_tone_style": {
+      "desc": "dấu thanh kiểu cũ (hoà, khoẻ)",
+      "expect": "PASS",
+      "tried": 20,
+      "correct": 20,
+      "reasons": {
+        "exact": 20
+      },
+      "wrong_examples": []
+    },
+    "variant_hang_tuan": {
+      "desc": "biến thể 'hàng tuần' thay 'hằng tuần'",
+      "expect": "PASS",
+      "tried": 2,
+      "correct": 2,
+      "reasons": {
+        "exact": 2
+      },
+      "wrong_examples": []
+    },
+    "variant_weekday_case": {
+      "desc": "biến thể 'thứ Sáu' viết hoa",
+      "expect": "PASS",
+      "tried": 2,
+      "correct": 2,
+      "reasons": {
+        "exact": 2
+      },
+      "wrong_examples": []
+    },
+    "hang_wrong_context": {
+      "desc": "đổi 'hàng' thành 'hằng' ở chỗ không phải biến thể",
+      "expect": "FAIL",
+      "tried": 2,
+      "correct": 2,
+      "reasons": {
+        "overedit": 2
+      },
+      "wrong_examples": []
+    },
+    "strip_all_diacritics": {
+      "desc": "xoá hết dấu cả câu",
+      "expect": "FAIL",
+      "tried": 200,
+      "correct": 200,
+      "reasons": {
+        "missed": 191,
+        "overedit": 9
+      },
+      "wrong_examples": []
+    },
+    "lowercase": {
+      "desc": "viết thường cả câu",
+      "expect": "FAIL",
+      "tried": 200,
+      "correct": 200,
+      "reasons": {
+        "overedit": 163,
+        "missed": 37
+      },
+      "wrong_examples": []
+    },
+    "drop_period": {
+      "desc": "bỏ dấu chấm cuối",
+      "expect": "FAIL",
+      "tried": 200,
+      "correct": 200,
+      "reasons": {
+        "length_mismatch": 200
+      },
+      "wrong_examples": []
+    },
+    "other_sentence": {
+      "desc": "trả một câu khác đúng chính tả",
+      "expect": "FAIL",
+      "tried": 200,
+      "correct": 200,
+      "reasons": {
+        "length_mismatch": 154,
+        "missed": 46
+      },
+      "wrong_examples": []
+    },
+    "fix_half": {
+      "desc": "chỉ sửa lỗi đầu tiên (task ≥2 lỗi)",
+      "expect": "FAIL",
+      "tried": 126,
+      "correct": 126,
+      "reasons": {
+        "missed": 126
+      },
+      "wrong_examples": []
+    },
+    "overedit_one": {
+      "desc": "sửa hết lỗi nhưng đổi dấu thêm 1 từ đúng",
+      "expect": "FAIL",
+      "tried": 200,
+      "correct": 200,
+      "reasons": {
+        "overedit": 200
+      },
+      "wrong_examples": []
+    }
+  }
+}

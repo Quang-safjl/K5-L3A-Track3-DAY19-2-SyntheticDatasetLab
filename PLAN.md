@@ -72,6 +72,8 @@ Câu: {corrupted}
 data/sentences.txt   # A: câu gốc đúng, mỗi dòng một câu
 env.py               # A: tạo lỗi, reset(seed), verify(...)
 redteam.py           # A: các output "lười" để thử lừa verifier
+probe_openai.py      # A: thử nhanh pass rate với OpenAI để chỉnh độ khó
+README_A.md          # A: phần Verifier + Red team, ghép vào README chung
 generate.py          # B: gọi model, ghi data/runs.jsonl
 filter.py            # B: chấm + lọc + in thống kê
 data/
@@ -115,9 +117,10 @@ README.md
 
 **Phụ trách:** `generate.py`, `filter.py`, `data/`, README mục *Số liệu* và *Còn thiếu gì*.
 
-- [ ] Dựng phần gọi model, **không cần API key**:
-  - Máy cá nhân: Ollama với `qwen2.5:1.5b` (hoặc `0.5b`, `3b`), gọi qua `http://localhost:11434`.
-  - Colab hoặc Kaggle: `transformers` với `Qwen/Qwen2.5-1.5B-Instruct`.
+- [ ] Dựng phần gọi model. Nhóm dùng **OpenAI API**:
+  - Key đặt trong file `.env` (`OPENAI_API_KEY=...`). File `.env` đã nằm trong `.gitignore`, **không commit key**.
+  - Dùng `env.build_prompt(task)` để tạo prompt, có thể tham khảo cách gọi trong `probe_openai.py` của A.
+  - Model mạnh có thể gần như luôn đúng. Chạy `probe_openai.py` trước, nếu pass rate quá cao thì dùng model nhỏ hơn hoặc tăng số lỗi.
 - [ ] Trong lúc chờ A, tự viết vài task tay và một `verify` giả để test pipeline từ đầu đến cuối.
 - [ ] `generate.py`: lấy khoảng 40 task (seed 0–39), mỗi task chạy **k = 4–8 lượt** với temperature khoảng 0.7, ghi `data/runs.jsonl` theo format đã chốt. Lưu cả output thô của model.
 - [ ] `filter.py`: chạy `verify`, tách ra `kept.jsonl` và `rejected.jsonl`, rồi tự in và lưu `stats.json` gồm:
