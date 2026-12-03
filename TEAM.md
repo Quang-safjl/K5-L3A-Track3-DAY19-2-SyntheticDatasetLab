@@ -6,7 +6,7 @@ Hai phần: **environment** (task + verifier) và **dataset** (sinh → chấm �
 
 ## Thông tin nhóm
 
-- Tên nhóm (`TenNhom`, không dấu, không khoảng trắng): `____________`
+- Tên nhóm : 2
 - Lớp: `L3A`
 - Nơi nộp: repo https://github.com/Quang-safjl/K5-L3A-Track3-DAY19-2-SyntheticDatasetLab (bắt đầu đọc từ [README.md](README.md))
 - Task nhóm chọn: **Sửa chính tả tiếng Việt.** Code lấy một câu đúng, cố ý tạo 1–3 lỗi chính tả theo `seed` (7 loại: dấu thanh, s/x, ch/tr, n/l, d/gi/r, âm cuối c/t và n/ng, mất dấu). Model phải trả về câu đã sửa, verifier so với câu gốc.
@@ -68,7 +68,7 @@ Phần 2 (sinh, chấm, lọc) và ghép README. File: `generate.py`, `filter.py
 - **Sinh (`generate.py`):** gọi model với 3 backend (OpenAI, Ollama, transformers). Chạy 40 task (seed 0–39) × 6 lượt = **240 lượt** với `gpt-5-nano`, reasoning `minimal`, temperature mặc định (model không nhận 0.7). Lưu output thô kèm toàn bộ task. Chạy tiếp được nếu bị ngắt. Lỗi gọi model được ghi lại, không bịa output (lần chạy này 0 lỗi).
 - **Chấm và lọc (`filter.py`):** chấm lại từ đầu bằng `env.verify`. **Giữ 141, loại 99** (pass rate 59%). Lý do loại: `missed` 71, `length_mismatch` 19, `unchanged` 8, `overedit` 2. Có 18/40 task có cả PASS lẫn FAIL. Thống kê theo độ khó, theo loại lỗi, và tỉ lệ sửa đúng từng lỗi. Đã đọc hết 99 lượt bị loại và không thấy ca nào bị đánh trượt oan.
 - **README (`make_readme.py`):** sinh `README.md` tự động từ `stats.json` và `redteam_results.json`, không gõ số tay. Nêu rõ nhóm 2 lỗi khó hơn nhóm 3 lỗi, và nguyên nhân là lỗi tạo ra trùng với từ có thật.
-- **Dùng AI coding assistant:** `____ (Quang điền: có/không, công cụ nào)`
+- **Dùng AI coding assistant:** có, dùng Claude (Anthropic) để viết `generate.py`, `filter.py`, `make_readme.py` . Quang tự chạy sinh dữ liệu thật bằng key của mình. Kết quả được kiểm bằng ba cách: cho `filter.py` chấm lại `probe_runs.jsonl` của A và ra khớp từng số A đã ghi; đọc hết 99 lượt bị loại để tìm ca bị đánh trượt oan; clone repo về máy sạch và chạy lại, ra cùng `stats.json` và `README.md`
 
 ### Bằng chứng
 
