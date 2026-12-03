@@ -1,0 +1,198 @@
+{
+  "source_file": "data/runs.jsonl",
+  "runs_sha256": "a8a560d1902a4dde",
+  "models": [
+    "gpt-5-nano"
+  ],
+  "n_tasks": 40,
+  "k_per_task": 6,
+  "n_runs": 240,
+  "n_kept": 141,
+  "n_rejected": 99,
+  "n_call_errors_excluded": 0,
+  "pass_rate": {
+    "pass": 141,
+    "total": 240,
+    "rate": 0.5875
+  },
+  "pass_rate_by_difficulty": {
+    "1": {
+      "pass": 63,
+      "total": 84,
+      "rate": 0.75
+    },
+    "2": {
+      "pass": 25,
+      "total": 60,
+      "rate": 0.4167
+    },
+    "3": {
+      "pass": 53,
+      "total": 96,
+      "rate": 0.5521
+    }
+  },
+  "pass_rate_by_error_type": {
+    "tone": {
+      "pass": 64,
+      "total": 90,
+      "rate": 0.7111
+    },
+    "sx": {
+      "pass": 23,
+      "total": 48,
+      "rate": 0.4792
+    },
+    "chtr": {
+      "pass": 26,
+      "total": 54,
+      "rate": 0.4815
+    },
+    "nl": {
+      "pass": 13,
+      "total": 30,
+      "rate": 0.4333
+    },
+    "dgir": {
+      "pass": 8,
+      "total": 24,
+      "rate": 0.3333
+    },
+    "final": {
+      "pass": 61,
+      "total": 120,
+      "rate": 0.5083
+    },
+    "nodiac": {
+      "pass": 43,
+      "total": 72,
+      "rate": 0.5972
+    }
+  },
+  "fix_rate_by_error_type": {
+    "tone": {
+      "pass": 99,
+      "total": 102,
+      "rate": 0.9706
+    },
+    "sx": {
+      "pass": 25,
+      "total": 46,
+      "rate": 0.5435
+    },
+    "chtr": {
+      "pass": 47,
+      "total": 52,
+      "rate": 0.9038
+    },
+    "nl": {
+      "pass": 15,
+      "total": 23,
+      "rate": 0.6522
+    },
+    "dgir": {
+      "pass": 8,
+      "total": 24,
+      "rate": 0.3333
+    },
+    "final": {
+      "pass": 76,
+      "total": 119,
+      "rate": 0.6387
+    },
+    "nodiac": {
+      "pass": 77,
+      "total": 83,
+      "rate": 0.9277
+    }
+  },
+  "tasks_by_difficulty": {
+    "1": {
+      "tasks": 14,
+      "always_pass": 7,
+      "always_fail": 1,
+      "mixed": 6
+    },
+    "2": {
+      "tasks": 10,
+      "always_pass": 3,
+      "always_fail": 4,
+      "mixed": 3
+    },
+    "3": {
+      "tasks": 16,
+      "always_pass": 5,
+      "always_fail": 2,
+      "mixed": 9
+    }
+  },
+  "tasks_always_pass": 15,
+  "tasks_always_fail": 7,
+  "tasks_mixed": 18,
+  "task_ids": {
+    "always_pass": [
+      "t0000",
+      "t0003",
+      "t0004",
+      "t0005",
+      "t0010",
+      "t0016",
+      "t0020",
+      "t0021",
+      "t0022",
+      "t0025",
+      "t0028",
+      "t0029",
+      "t0031",
+      "t0037",
+      "t0039"
+    ],
+    "always_fail": [
+      "t0001",
+      "t0012",
+      "t0013",
+      "t0023",
+      "t0024",
+      "t0035",
+      "t0036"
+    ],
+    "mixed": [
+      "t0002",
+      "t0006",
+      "t0007",
+      "t0008",
+      "t0009",
+      "t0011",
+      "t0014",
+      "t0015",
+      "t0017",
+      "t0018",
+      "t0019",
+      "t0026",
+      "t0027",
+      "t0030",
+      "t0032",
+      "t0033",
+      "t0034",
+      "t0038"
+    ]
+  },
+  "reject_reasons": {
+    "missed": 71,
+    "length_mismatch": 19,
+    "unchanged": 8,
+    "overedit": 2
+  },
+  "reject_reasons_top_detail": {
+    "unchanged": 8,
+    "length_mismatch:13!=14": 7,
+    "length_mismatch:13!=12": 5,
+    "missed:ra->gia": 5,
+    "missed:thán->tháng": 4,
+    "missed:nhanh->tốt": 4,
+    "length_mismatch:14!=13": 4,
+    "missed:Đó->Gió": 4,
+    "missed:nằm->ngủ,ngủ->say": 3,
+    "missed:Dồn->Dòng": 2
+  }
+}
