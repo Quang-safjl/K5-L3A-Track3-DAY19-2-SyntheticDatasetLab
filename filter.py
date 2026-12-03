@@ -100,7 +100,7 @@ def main():
 
     stats = {
         "source_file": str(runs_path),
-        "runs_sha256": hashlib.sha256(runs_path.read_bytes()).hexdigest()[:16],
+        "runs_sha256": hashlib.sha256(runs_path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:16],
         "models": sorted({r["model"] for r in rows}),
         "n_tasks": len(per_task),
         "k_per_task": ks[0] if len(ks) == 1 else ks,
